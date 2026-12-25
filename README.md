@@ -15,6 +15,22 @@ Clerk, Convex and a self-hosted n8n.
 Notifications are **mock deliveries**: they are written to the n8n log. Replace
 one node to send real email, Slack or Discord messages.
 
+## Screenshots
+
+Taken with the [demo data](#demo-data).
+
+| Public page | All tools |
+|---|---|
+| ![Public page listing three available tools with their categories](docs/public-page.png) | ![Signed-in tool list with availability badges](docs/tools-list.png) |
+
+**Asking to borrow**
+
+![Borrow form on the cordless drill with a date range filled in](docs/loan-request.png)
+
+**The request notification workflow in n8n**
+
+![n8n workflow: webhook, signature check, then send or reject](docs/n8n-workflow.png)
+
 ## Architecture
 
 ```mermaid
