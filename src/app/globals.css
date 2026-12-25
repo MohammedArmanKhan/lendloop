@@ -334,3 +334,33 @@ textarea {
 .skip-link:focus {
   top: var(--space-2);
 }
+
+/* ---------- Navigation ---------- */
+.nav {
+  margin-top: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.nav a:hover {
+  color: var(--text);
+}
+.nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}

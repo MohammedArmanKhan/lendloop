@@ -19,7 +19,7 @@ export function MyListings() {
     <section>
       <h2>List a tool</h2>
       <ToolForm submitLabel="List tool" onSubmit={(values) => create(values)} />
-      <h2>My listings</h2>
+      <h2>Listed tools</h2>
       <ListBoundary what="your listings">
         <ListingCards />
       </ListBoundary>
