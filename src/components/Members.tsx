@@ -18,7 +18,7 @@ export function Members() {
           <li key={user.id} className="row">
             <strong>{user.name}</strong>
             <span className="muted">{user.role}</span>
-            <label className="row">
+            <label className="check">
               <input
                 type="checkbox"
                 disabled={busy}

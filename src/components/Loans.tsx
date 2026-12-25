@@ -52,13 +52,15 @@ function LoanList(props: {
       <ul className="cards">
         {props.loans.map((loan) => (
           <li key={loan.id}>
-            <strong>{loan.toolName}</strong>{" "}
-            <span className="muted">
+            <div className="card-title">
+              <strong>{loan.toolName}</strong>
+              <span className="muted">
               {statusLabels[loan.status]}
               {loan.status === "approved" && loan.endDate < today && (
                 <span className="error"> · Overdue</span>
               )}
-            </span>
+              </span>
+            </div>
             <div className="muted">
               {loan.startDate} to {loan.endDate} · {loan.borrowerName} borrows
               from {loan.ownerName}
@@ -69,9 +71,10 @@ function LoanList(props: {
               </div>
             ))}
             {props.asOwner && loan.status === "pending" && (
-              <div className="row">
+              <div className="actions">
                 <button
                   type="button"
+                  className="btn"
                   disabled={busy}
                   onClick={() =>
                     run(() => decide({ loanId: loan.id, approve: true }))
@@ -81,6 +84,7 @@ function LoanList(props: {
                 </button>
                 <button
                   type="button"
+                  className="btn btn-secondary"
                   disabled={busy}
                   onClick={() =>
                     run(() => decide({ loanId: loan.id, approve: false }))
@@ -91,13 +95,16 @@ function LoanList(props: {
               </div>
             )}
             {props.asOwner && loan.status === "approved" && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => run(() => markReturned({ loanId: loan.id }))}
-              >
-                Mark as returned
-              </button>
+              <div className="actions">
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={busy}
+                  onClick={() => run(() => markReturned({ loanId: loan.id }))}
+                >
+                  Mark as returned
+                </button>
+              </div>
             )}
           </li>
         ))}

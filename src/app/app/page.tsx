@@ -9,9 +9,9 @@ export default function BoardPage() {
   return (
     <main>
       <header>
-        <h1>
-          <Link href="/">LendLoop</Link>
-        </h1>
+        <Link href="/" className="brand">
+          LendLoop
+        </Link>
         <Authenticated>
           <UserButton />
         </Authenticated>
@@ -22,7 +22,9 @@ export default function BoardPage() {
       <Unauthenticated>
         <p>Sign in to see the board.</p>
         <SignInButton mode="modal" forceRedirectUrl="/app">
-          <button type="button">Sign in</button>
+          <button type="button" className="btn">
+            Sign in
+          </button>
         </SignInButton>
       </Unauthenticated>
       <Authenticated>

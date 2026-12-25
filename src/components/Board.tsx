@@ -52,11 +52,12 @@ function Views() {
 
   return (
     <>
-      <nav aria-label="Views">
+      <nav aria-label="Views" className="row">
         {tabs.map((key) => (
           <button
             key={key}
             type="button"
+            className="btn btn-secondary"
             aria-current={current === key ? "page" : undefined}
             onClick={() => setView(key)}
           >

@@ -6,14 +6,18 @@ export default function HomePage() {
   return (
     <main>
       <h1>LendLoop</h1>
-      <p>Borrow what you need. Lend what you don&apos;t.</p>
+      <p className="tagline">Borrow what you need. Lend what you don&apos;t.</p>
       <Show when="signed-out">
         <SignInButton mode="modal" forceRedirectUrl="/app">
-          <button type="button">Sign in to lend or borrow</button>
+          <button type="button" className="btn">
+            Sign in to lend or borrow
+          </button>
         </SignInButton>
       </Show>
       <Show when="signed-in">
-        <Link href="/app">Go to your board</Link>
+        <Link href="/app" className="btn">
+          Go to your board
+        </Link>
       </Show>
       <h2>Available tools</h2>
       <PublicTools />

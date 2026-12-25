@@ -41,10 +41,12 @@ export function BrowseTools({ isAdmin }: { isAdmin: boolean }) {
       <ul className="cards">
         {tools?.map((tool) => (
           <li key={tool.id}>
-            <strong>{tool.name}</strong>{" "}
-            <span className="muted">
-              {tool.isAvailable ? "Available" : "On loan"}
-            </span>
+            <div className="card-title">
+              <strong>{tool.name}</strong>
+              <span className="muted">
+                {tool.isAvailable ? "Available" : "On loan"}
+              </span>
+            </div>
             <div className="muted">
               {categoryLabels[tool.category]} ·{" "}
               {conditionLabels[tool.condition]} ·{" "}
@@ -56,6 +58,7 @@ export function BrowseTools({ isAdmin }: { isAdmin: boolean }) {
             {isAdmin && !tool.isMine && (
               <button
                 type="button"
+                className="btn btn-danger"
                 disabled={busy}
                 onClick={() => run(() => remove({ toolId: tool.id }))}
               >
@@ -114,7 +117,7 @@ function RequestForm({ toolId }: { toolId: Id<"tools"> }) {
             onChange={(e) => setEnd(e.target.value)}
           />
         </label>
-        <button type="submit" disabled={busy}>
+        <button type="submit" className="btn" disabled={busy}>
           Send request
         </button>
       </form>

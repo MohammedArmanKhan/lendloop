@@ -39,7 +39,11 @@ export function MyListings() {
                   setEditing(null);
                 }}
               />
-              <button type="button" onClick={() => setEditing(null)}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setEditing(null)}
+              >
                 Cancel
               </button>
             </li>
@@ -51,12 +55,17 @@ export function MyListings() {
                 {conditionLabels[tool.condition]}
               </div>
               <p>{tool.description}</p>
-              <div className="row">
-                <button type="button" onClick={() => setEditing(tool.id)}>
+              <div className="actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setEditing(tool.id)}
+                >
                   Edit
                 </button>
                 <button
                   type="button"
+                  className="btn btn-danger"
                   disabled={busy}
                   onClick={() => run(() => remove({ toolId: tool.id }))}
                 >
@@ -145,7 +154,7 @@ function ToolForm(props: {
         />
       </label>
       <ErrorText error={error} />
-      <button type="submit" disabled={busy}>
+      <button type="submit" className="btn" disabled={busy}>
         {props.submitLabel}
       </button>
     </form>
