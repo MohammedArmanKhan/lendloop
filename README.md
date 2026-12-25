@@ -93,6 +93,23 @@ npx convex data users
 npx convex run users:setRole '{"userId":"<id>","role":"admin"}'
 ```
 
+### Demo data
+
+With `npx convex dev` running:
+
+```bash
+npm run seed         # 2 demo members, 4 tools, 1 pending request, 1 overdue loan
+npm run seed:reset   # removes exactly that again
+```
+
+Demo members have no email address and cannot sign in. All four tools show on the
+public page except the one that is out on loan. The two loans are between demo
+members, so you see them under **All loans** as an admin. To try a request
+yourself, ask to borrow a demo tool.
+
+`seed:reset` deletes the demo members, their tools and every loan involving them,
+including requests you made on demo tools. It leaves everything else alone.
+
 ### 4. Start n8n
 
 Both sides need the same random secret. This keeps it out of files and shell

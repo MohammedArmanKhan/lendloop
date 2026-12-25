@@ -16,6 +16,7 @@ import type * as lib_hmac from "../lib/hmac.js";
 import type * as lib_loans from "../lib/loans.js";
 import type * as lib_notify from "../lib/notify.js";
 import type * as loans from "../loans.js";
+import type * as seed from "../seed.js";
 import type * as tools from "../tools.js";
 import type * as users from "../users.js";
 import type * as validators from "../validators.js";
@@ -35,6 +36,7 @@ declare const fullApi: ApiFromModules<{
   "lib/loans": typeof lib_loans;
   "lib/notify": typeof lib_notify;
   loans: typeof loans;
+  seed: typeof seed;
   tools: typeof tools;
   users: typeof users;
   validators: typeof validators;
