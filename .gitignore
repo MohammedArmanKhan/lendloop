@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Env files hold real values. Only the placeholder example is committed.
+.env*
+!.env.example
+
+# n8n local data contains its encryption key and stored credentials.
+.n8n/
+n8n_data/
