@@ -24,7 +24,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "const { workflow, execution } = $input.first().json;\nconsole.error(`[lendloop] WORKFLOW FAILED: ${workflow?.name} at \"${execution?.lastNodeExecuted}\": ${execution?.error?.message}`);\nreturn $input.all();"
+        "jsCode": "const { workflow, execution } = $input.first().json;\nconsole.log(`[lendloop] WORKFLOW FAILED: ${workflow?.name} at \"${execution?.lastNodeExecuted}\": ${execution?.error?.message}`);\nreturn $input.all();"
       }
     }
   ],
