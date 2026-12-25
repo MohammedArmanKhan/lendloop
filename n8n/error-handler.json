@@ -1,0 +1,47 @@
+{
+  "id": "lendloopErrors01",
+  "name": "LendLoop: error handler",
+  "active": true,
+  "nodes": [
+    {
+      "id": "on-workflow-error",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "report-failure",
+      "name": "Report failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const { workflow, execution } = $input.first().json;\nconsole.error(`[lendloop] WORKFLOW FAILED: ${workflow?.name} at \"${execution?.lastNodeExecuted}\": ${execution?.error?.message}`);\nreturn $input.all();"
+      }
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
