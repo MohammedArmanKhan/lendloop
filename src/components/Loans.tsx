@@ -2,9 +2,10 @@
 
 import { useMutation, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
+import { useEffect, useState } from "react";
 import { api } from "../../convex/_generated/api";
 import { localToday } from "@/lib/client";
-import { statusLabels } from "@/lib/labels";
+import { activityText, statusLabels } from "@/lib/labels";
 import { ErrorText } from "./ErrorText";
 import { useAction } from "./useAction";
 
@@ -36,6 +37,12 @@ function LoanList(props: {
   const markReturned = useMutation(api.loans.markReturned);
   const { run, busy, error } = useAction();
   const today = localToday();
+  // Kept in state so that rendering stays pure; refreshed once a minute.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   if (!props.loans) return <p className="muted">Loading…</p>;
   if (props.loans.length === 0) return <p className="muted">{props.empty}</p>;
@@ -56,6 +63,11 @@ function LoanList(props: {
               {loan.startDate} to {loan.endDate} · {loan.borrowerName} borrows
               from {loan.ownerName}
             </div>
+            {loan.activity.map((event) => (
+              <div key={event.id} className="muted">
+                <small>{activityText(event, now)}</small>
+              </div>
+            ))}
             {props.asOwner && loan.status === "pending" && (
               <div className="row">
                 <button

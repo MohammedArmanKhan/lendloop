@@ -24,10 +24,15 @@ export function loansForTool(
 
 /** A loan as shown to its parties and admins. Never includes email or tokens. */
 export async function toLoanView(ctx: QueryCtx, loan: Doc<"loans">) {
-  const [tool, borrower, owner] = await Promise.all([
+  const [tool, borrower, owner, events] = await Promise.all([
     ctx.db.get("tools", loan.toolId),
     ctx.db.get("users", loan.borrowerId),
     ctx.db.get("users", loan.ownerId),
+    ctx.db
+      .query("automationEvents")
+      .withIndex("by_loan", (q) => q.eq("loanId", loan._id))
+      .order("desc")
+      .take(5),
   ]);
   return {
     id: loan._id,
@@ -38,5 +43,12 @@ export async function toLoanView(ctx: QueryCtx, loan: Doc<"loans">) {
     startDate: loan.startDate,
     endDate: loan.endDate,
     status: loan.status,
+    // What the automation did, without recipients or error details.
+    activity: events.map((event) => ({
+      id: event._id,
+      kind: event.kind,
+      status: event.status,
+      at: event.updatedAt,
+    })),
   };
 }

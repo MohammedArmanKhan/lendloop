@@ -1,4 +1,10 @@
-import type { Category, Condition, LoanStatus } from "../../convex/validators";
+import type {
+  AutomationKind,
+  Category,
+  Condition,
+  DeliveryStatus,
+  LoanStatus,
+} from "../../convex/validators";
 
 // Typed as records so that adding a value to the schema fails the typecheck
 // until it has a label here.
@@ -25,3 +31,30 @@ export const statusLabels: Record<LoanStatus, string> = {
   declined: "Declined",
   returned: "Returned",
 };
+
+const automationLabels: Record<AutomationKind, string> = {
+  request_created: "Request notification",
+  request_status_changed: "Status notification",
+  overdue_reminder: "Reminder",
+};
+
+const deliveryLabels: Record<DeliveryStatus, string> = {
+  pending: "being sent",
+  sent: "sent",
+  failed: "failed",
+};
+
+/** For example "Reminder sent 2 days ago". */
+export function activityText(
+  event: { kind: AutomationKind; status: DeliveryStatus; at: number },
+  now: number,
+): string {
+  const text = `${automationLabels[event.kind]} ${deliveryLabels[event.status]}`;
+  const minutes = Math.round((event.at - now) / 60_000);
+  const format = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  if (minutes > -1) return `${text} just now`;
+  if (minutes > -60) return `${text} ${format.format(minutes, "minute")}`;
+  const hours = Math.round(minutes / 60);
+  if (hours > -24) return `${text} ${format.format(hours, "hour")}`;
+  return `${text} ${format.format(Math.round(hours / 24), "day")}`;
+}

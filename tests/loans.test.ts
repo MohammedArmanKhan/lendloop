@@ -3,7 +3,7 @@ import { api } from "../convex/_generated/api";
 import { drill, newBackend, signIn } from "./helpers";
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.useFakeTimers();
   vi.setSystemTime(new Date("2027-03-10T12:00:00Z"));
 });
 

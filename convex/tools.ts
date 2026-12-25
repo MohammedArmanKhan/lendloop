@@ -4,6 +4,7 @@ import { mutation, query, type QueryCtx } from "./_generated/server";
 import { requireUser } from "./lib/auth";
 import { assertDay } from "./lib/dates";
 import { LIST_LIMIT, loansForTool } from "./lib/loans";
+import { notify } from "./lib/notify";
 import { category, condition, type Category } from "./validators";
 
 const toolFields = {
@@ -155,6 +156,7 @@ export const remove = mutation({
         status: "declined",
         decidedAt: Date.now(),
       });
+      await notify(ctx, loan._id, "declined");
     }
     await ctx.db.patch("tools", toolId, { isRemoved: true });
   },

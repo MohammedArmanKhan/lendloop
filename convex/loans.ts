@@ -4,6 +4,7 @@ import { mutation, query, type MutationCtx } from "./_generated/server";
 import { requireAdmin, requireUser } from "./lib/auth";
 import { assertLoanRange, latestToday, rangesOverlap } from "./lib/dates";
 import { LIST_LIMIT, loansForTool, toLoanView } from "./lib/loans";
+import { notify } from "./lib/notify";
 
 /**
  * Convex mutations are serializable transactions, so checking and then writing
@@ -41,13 +42,15 @@ export const request = mutation({
     ) {
       throw new ConvexError("You already asked for some of those days.");
     }
-    return ctx.db.insert("loans", {
+    const loanId = await ctx.db.insert("loans", {
       toolId,
       borrowerId: user._id,
       ownerId: tool.ownerId,
       ...range,
       status: "pending",
     });
+    await notify(ctx, loanId, "created");
+    return loanId;
   },
 });
 
@@ -75,6 +78,7 @@ export const decide = mutation({
       status: approve ? "approved" : "declined",
       decidedAt: Date.now(),
     });
+    await notify(ctx, loanId, approve ? "approved" : "declined");
   },
 });
 
@@ -97,6 +101,7 @@ export const markReturned = mutation({
       status: "returned",
       returnedAt: Date.now(),
     });
+    await notify(ctx, loanId, "returned");
   },
 });
 

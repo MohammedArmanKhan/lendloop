@@ -6,7 +6,7 @@ const today = "2027-03-10";
 const range = { startDate: "2027-03-12", endDate: "2027-03-14" };
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.useFakeTimers();
   vi.setSystemTime(new Date(`${today}T12:00:00Z`));
 });
 
