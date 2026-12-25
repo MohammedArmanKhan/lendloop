@@ -8,6 +8,7 @@ import type { Category } from "../../convex/validators";
 import { localToday } from "@/lib/client";
 import { categoryLabels, conditionLabels } from "@/lib/labels";
 import { ErrorText } from "./ErrorText";
+import { Empty, Loading } from "./states";
 import { useAction } from "./useAction";
 
 export function BrowseTools({ isAdmin }: { isAdmin: boolean }) {
@@ -36,8 +37,14 @@ export function BrowseTools({ isAdmin }: { isAdmin: boolean }) {
         </select>
       </label>
       <ErrorText error={error} />
-      {!tools && <p className="muted">Loading tools…</p>}
-      {tools?.length === 0 && <p className="muted">Nothing here yet.</p>}
+      {!tools && <Loading label="Loading tools…" />}
+      {tools?.length === 0 && (
+        <Empty>
+          {category
+            ? `No ${categoryLabels[category].toLowerCase()} listed yet.`
+            : "No tools listed yet. Be the first to list one."}
+        </Empty>
+      )}
       <ul className="cards">
         {tools?.map((tool) => (
           <li key={tool.id}>

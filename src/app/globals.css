@@ -180,3 +180,42 @@ summary {
 .error {
   color: var(--danger);
 }
+
+/* ---------- Loading, empty and error states ---------- */
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.state-empty {
+  justify-content: center;
+  border-style: dashed;
+  text-align: center;
+}
+.state-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

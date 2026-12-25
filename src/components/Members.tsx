@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { ErrorText } from "./ErrorText";
+import { Empty, Loading } from "./states";
 import { useAction } from "./useAction";
 
 export function Members() {
@@ -13,6 +14,8 @@ export function Members() {
   return (
     <>
       <ErrorText error={error} />
+      {!users && <Loading label="Loading members…" />}
+      {users?.length === 0 && <Empty>No members yet.</Empty>}
       <ul className="cards">
         {users?.map((user) => (
           <li key={user.id} className="row">

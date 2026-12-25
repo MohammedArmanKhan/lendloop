@@ -7,26 +7,40 @@ import { api } from "../../convex/_generated/api";
 import type { Category, Condition } from "../../convex/validators";
 import { categoryLabels, conditionLabels } from "@/lib/labels";
 import { ErrorText } from "./ErrorText";
+import { Empty, ListBoundary, Loading } from "./states";
 import { useAction } from "./useAction";
 
 type Tool = FunctionReturnType<typeof api.tools.mine>[number];
 
 export function MyListings() {
-  const tools = useQuery(api.tools.mine);
   const create = useMutation(api.tools.create);
-  const update = useMutation(api.tools.update);
-  const remove = useMutation(api.tools.remove);
-  const { run, busy, error } = useAction();
-  const [editing, setEditing] = useState<Tool["id"] | null>(null);
 
   return (
     <section>
       <h2>List a tool</h2>
       <ToolForm submitLabel="List tool" onSubmit={(values) => create(values)} />
       <h2>My listings</h2>
+      <ListBoundary what="your listings">
+        <ListingCards />
+      </ListBoundary>
+    </section>
+  );
+}
+
+function ListingCards() {
+  const tools = useQuery(api.tools.mine);
+  const update = useMutation(api.tools.update);
+  const remove = useMutation(api.tools.remove);
+  const { run, busy, error } = useAction();
+  const [editing, setEditing] = useState<Tool["id"] | null>(null);
+
+  return (
+    <>
       <ErrorText error={error} />
-      {!tools && <p className="muted">Loading…</p>}
-      {tools?.length === 0 && <p className="muted">You have no listings.</p>}
+      {!tools && <Loading label="Loading your listings…" />}
+      {tools?.length === 0 && (
+        <Empty>You have no listings yet. Use the form above to add one.</Empty>
+      )}
       <ul className="cards">
         {tools?.map((tool) =>
           editing === tool.id ? (
@@ -76,7 +90,7 @@ export function MyListings() {
           ),
         )}
       </ul>
-    </section>
+    </>
   );
 }
 

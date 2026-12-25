@@ -9,6 +9,7 @@ import { ErrorText } from "./ErrorText";
 import { AllLoans, IncomingRequests, MyRequests } from "./Loans";
 import { Members } from "./Members";
 import { MyListings } from "./MyListings";
+import { ListBoundary, Loading } from "./states";
 
 const views = {
   browse: "All tools",
@@ -35,13 +36,13 @@ export function Board() {
   }, [store]);
 
   if (error) return <ErrorText error={error} />;
-  return ready ? <Views /> : <p className="muted">Setting up your account…</p>;
+  return ready ? <Views /> : <Loading label="Setting up your account…" />;
 }
 
 function Views() {
   const me = useQuery(api.users.me);
   const [view, setView] = useState<View>("browse");
-  if (!me) return <p className="muted">Loading…</p>;
+  if (!me) return <Loading label="Loading…" />;
 
   const isAdmin = me.role === "admin";
   // Hiding admin tabs is cosmetic. The queries behind them check the role.
@@ -65,12 +66,14 @@ function Views() {
           </button>
         ))}
       </nav>
-      {current === "browse" && <BrowseTools isAdmin={isAdmin} />}
-      {current === "listings" && <MyListings />}
-      {current === "requests" && <MyRequests />}
-      {current === "incoming" && <IncomingRequests />}
-      {current === "loans" && <AllLoans />}
-      {current === "members" && <Members />}
+      <ListBoundary key={current} what={views[current].toLowerCase()}>
+        {current === "browse" && <BrowseTools isAdmin={isAdmin} />}
+        {current === "listings" && <MyListings />}
+        {current === "requests" && <MyRequests />}
+        {current === "incoming" && <IncomingRequests />}
+        {current === "loans" && <AllLoans />}
+        {current === "members" && <Members />}
+      </ListBoundary>
     </>
   );
 }

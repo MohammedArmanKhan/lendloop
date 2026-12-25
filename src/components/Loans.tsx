@@ -7,19 +7,20 @@ import { api } from "../../convex/_generated/api";
 import { localToday } from "@/lib/client";
 import { activityText, statusLabels } from "@/lib/labels";
 import { ErrorText } from "./ErrorText";
+import { Empty, Loading } from "./states";
 import { useAction } from "./useAction";
 
 type Loan = FunctionReturnType<typeof api.loans.myRequests>[number];
 
 export function MyRequests() {
   const loans = useQuery(api.loans.myRequests);
-  return <LoanList loans={loans} empty="You have not asked to borrow yet." />;
+  return <LoanList loans={loans} empty="You have not asked to borrow anything yet. Find a tool under All tools." />;
 }
 
 export function IncomingRequests() {
   const loans = useQuery(api.loans.incoming);
   return (
-    <LoanList loans={loans} empty="No requests for your tools." asOwner />
+    <LoanList loans={loans} empty="No one has asked for your tools yet." asOwner />
   );
 }
 
@@ -44,8 +45,8 @@ function LoanList(props: {
     return () => clearInterval(timer);
   }, []);
 
-  if (!props.loans) return <p className="muted">Loading…</p>;
-  if (props.loans.length === 0) return <p className="muted">{props.empty}</p>;
+  if (!props.loans) return <Loading label="Loading loans…" />;
+  if (props.loans.length === 0) return <Empty>{props.empty}</Empty>;
   return (
     <>
       <ErrorText error={error} />

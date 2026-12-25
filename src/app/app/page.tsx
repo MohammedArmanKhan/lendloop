@@ -4,6 +4,7 @@ import { SignInButton, UserButton } from "@clerk/nextjs";
 import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
 import Link from "next/link";
 import { Board } from "@/components/Board";
+import { Loading } from "@/components/states";
 
 export default function BoardPage() {
   return (
@@ -17,7 +18,7 @@ export default function BoardPage() {
         </Authenticated>
       </header>
       <AuthLoading>
-        <p className="muted">Checking your sign-in…</p>
+        <Loading label="Checking your sign-in…" />
       </AuthLoading>
       <Unauthenticated>
         <p>Sign in to see the board.</p>
