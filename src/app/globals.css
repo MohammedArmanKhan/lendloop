@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --line: color-mix(in srgb, currentColor 18%, transparent);
+}
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+header,
+nav,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+}
+ul.cards {
+  list-style: none;
+  padding: 0;
+}
+ul.cards > li {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+form.stack {
+  display: grid;
+  gap: 0.5rem;
+}
+label {
+  display: grid;
+  gap: 0.15rem;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+nav button[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.muted {
+  opacity: 0.7;
+}
+.error {
+  color: light-dark(#a11, #f88);
+}

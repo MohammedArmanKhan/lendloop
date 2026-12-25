@@ -1,0 +1,95 @@
+"use client";
+
+import { useMutation, useQuery } from "convex/react";
+import type { FunctionReturnType } from "convex/server";
+import { api } from "../../convex/_generated/api";
+import { localToday } from "@/lib/client";
+import { statusLabels } from "@/lib/labels";
+import { ErrorText } from "./ErrorText";
+import { useAction } from "./useAction";
+
+type Loan = FunctionReturnType<typeof api.loans.myRequests>[number];
+
+export function MyRequests() {
+  const loans = useQuery(api.loans.myRequests);
+  return <LoanList loans={loans} empty="You have not asked to borrow yet." />;
+}
+
+export function IncomingRequests() {
+  const loans = useQuery(api.loans.incoming);
+  return (
+    <LoanList loans={loans} empty="No requests for your tools." asOwner />
+  );
+}
+
+export function AllLoans() {
+  const loans = useQuery(api.loans.all);
+  return <LoanList loans={loans} empty="No loans yet." />;
+}
+
+function LoanList(props: {
+  loans: Loan[] | undefined;
+  empty: string;
+  asOwner?: boolean;
+}) {
+  const decide = useMutation(api.loans.decide);
+  const markReturned = useMutation(api.loans.markReturned);
+  const { run, busy, error } = useAction();
+  const today = localToday();
+
+  if (!props.loans) return <p className="muted">Loading…</p>;
+  if (props.loans.length === 0) return <p className="muted">{props.empty}</p>;
+  return (
+    <>
+      <ErrorText error={error} />
+      <ul className="cards">
+        {props.loans.map((loan) => (
+          <li key={loan.id}>
+            <strong>{loan.toolName}</strong>{" "}
+            <span className="muted">
+              {statusLabels[loan.status]}
+              {loan.status === "approved" && loan.endDate < today && (
+                <span className="error"> · Overdue</span>
+              )}
+            </span>
+            <div className="muted">
+              {loan.startDate} to {loan.endDate} · {loan.borrowerName} borrows
+              from {loan.ownerName}
+            </div>
+            {props.asOwner && loan.status === "pending" && (
+              <div className="row">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() =>
+                    run(() => decide({ loanId: loan.id, approve: true }))
+                  }
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() =>
+                    run(() => decide({ loanId: loan.id, approve: false }))
+                  }
+                >
+                  Decline
+                </button>
+              </div>
+            )}
+            {props.asOwner && loan.status === "approved" && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run(() => markReturned({ loanId: loan.id }))}
+              >
+                Mark as returned
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
