@@ -60,7 +60,12 @@ the end date rather than stored.
 ## Local setup
 
 You need Node 22.12 or newer, Docker with Compose v2, a Clerk application and
-`openssl`.
+`openssl`. Ports 3000, 3210, 3211 and 5678 must be free.
+
+```bash
+git clone https://github.com/MohammedArmanKhan/lendloop.git
+cd lendloop
+```
 
 ### 1. Install and configure Clerk
 
@@ -69,7 +74,9 @@ npm install
 cp .env.example .env.local
 ```
 
-Put your Clerk publishable and secret keys in `.env.local`. In the Clerk
+Create an application at <https://dashboard.clerk.com> and copy its publishable
+and secret keys (**API keys** page) into `.env.local`. Without them every page
+returns an error saying the Clerk keys are missing. Then, in the same
 dashboard, create a JWT template from the **Convex** preset, keep the name
 `convex`, and reduce its claims to what the app reads:
 
@@ -88,9 +95,12 @@ dashboard, create a JWT template from the **Convex** preset, keep the name
 npx convex dev
 ```
 
-This works without a Convex account (the backend then runs on your machine). The
-first push stops until Convex knows your Clerk issuer, shown on the JWT template
-page. In a second terminal:
+No Convex account is needed: at the first prompt choose **Start without an
+account**, then answer yes to continue. The backend runs on your machine.
+
+The first push then fails with `CLERK_JWT_ISSUER_DOMAIN ... was not set`. That is
+expected. Leave it running and, in a second terminal, set the **Issuer** URL shown
+on the Clerk JWT template page:
 
 ```bash
 npx convex env set CLERK_JWT_ISSUER_DOMAIN https://your-app.clerk.accounts.dev
@@ -128,7 +138,8 @@ including requests you made on demo tools. It leaves everything else alone.
 
 ### 4. Start n8n
 
-Both sides need the same random secret. This keeps it out of files and shell
+Keep `npx convex dev` running and use another terminal. Both sides need the same
+random secret. This keeps it out of files and shell
 history:
 
 ```bash
@@ -144,6 +155,10 @@ imports and publishes the three workflows. Then open <http://localhost:5678> and
 create your n8n account. Re-running the script with a new secret (and setting it
 in Convex) rotates it.
 
+The Compose project is called `lendloop`, so two clones on one machine share the
+same n8n data. To keep them apart, `export COMPOSE_PROJECT_NAME=another-name`
+before running the script and any `docker compose` command.
+
 **Linux with a firewall:** n8n runs in a container and calls Convex on your
 machine on port 3211. With `ufw` active, allow it from Docker's address range:
 
@@ -151,15 +166,20 @@ machine on port 3211. With `ufw` active, allow it from Docker's address range:
 sudo ufw allow from 172.16.0.0/12 to any port 3211 proto tcp
 ```
 
+When you are finished, remove the rule with
+`sudo ufw delete allow from 172.16.0.0/12 to any port 3211 proto tcp`.
+
 **Cloud Convex:** set `LENDLOOP_CONVEX_SITE_URL` to your `.convex.site` URL
 before running the script. The webhook URL must then be reachable from Convex.
 
 ### Trying the automations
 
 ```bash
-docker compose logs -f n8n     # watch for lines starting [lendloop]
+# Request notifications appear here, on lines containing [lendloop].
+docker compose logs -f n8n
 
-# Run the daily reminder workflow now.
+# Run the daily reminder workflow now. Its [lendloop] lines are printed by this
+# command, not in the log above. With the demo data there is one overdue loan.
 docker compose exec -e N8N_RUNNERS_BROKER_PORT=5690 n8n \
   n8n execute --id=lendloopOverdue1
 ```
