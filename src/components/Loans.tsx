@@ -8,9 +8,17 @@ import { localToday } from "@/lib/client";
 import { activityText, statusLabels } from "@/lib/labels";
 import { ErrorText } from "./ErrorText";
 import { Empty, Loading } from "./states";
+import { Badge, type Tone } from "./Badge";
 import { useAction } from "./useAction";
 
 type Loan = FunctionReturnType<typeof api.loans.myRequests>[number];
+
+const statusTones: Record<Loan["status"], Tone> = {
+  pending: "warning",
+  approved: "success",
+  declined: "neutral",
+  returned: "info",
+};
 
 export function MyRequests() {
   const loans = useQuery(api.loans.myRequests);
@@ -55,12 +63,12 @@ function LoanList(props: {
           <li key={loan.id}>
             <div className="card-title">
               <strong>{loan.toolName}</strong>
-              <span className="muted">
-              {statusLabels[loan.status]}
+              <Badge tone={statusTones[loan.status]}>
+                {statusLabels[loan.status]}
+              </Badge>
               {loan.status === "approved" && loan.endDate < today && (
-                <span className="error"> · Overdue</span>
+                <Badge tone="danger">Overdue</Badge>
               )}
-              </span>
             </div>
             <div className="muted">
               {loan.startDate} to {loan.endDate} · {loan.borrowerName} borrows

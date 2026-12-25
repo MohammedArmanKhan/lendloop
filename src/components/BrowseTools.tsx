@@ -7,6 +7,7 @@ import type { Id } from "../../convex/_generated/dataModel";
 import type { Category } from "../../convex/validators";
 import { localToday } from "@/lib/client";
 import { categoryLabels, conditionLabels } from "@/lib/labels";
+import { Badge } from "./Badge";
 import { ErrorText } from "./ErrorText";
 import { Empty, Loading } from "./states";
 import { useAction } from "./useAction";
@@ -50,9 +51,9 @@ export function BrowseTools({ isAdmin }: { isAdmin: boolean }) {
           <li key={tool.id}>
             <div className="card-title">
               <strong>{tool.name}</strong>
-              <span className="muted">
+              <Badge tone={tool.isAvailable ? "success" : "warning"}>
                 {tool.isAvailable ? "Available" : "On loan"}
-              </span>
+              </Badge>
             </div>
             <div className="muted">
               {categoryLabels[tool.category]} ·{" "}

@@ -219,3 +219,34 @@ summary {
     animation: none;
   }
 }
+
+/* ---------- Status badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-success {
+  color: light-dark(#14603f, #86dcb0);
+  background: light-dark(#e3f4ea, #15301f);
+}
+.badge-warning {
+  color: light-dark(#7a4a00, #f2c572);
+  background: light-dark(#fdf0d5, #33270f);
+}
+.badge-danger {
+  color: light-dark(#9b1c15, #ffaca5);
+  background: light-dark(#fde6e4, #3a1917);
+}
+.badge-info {
+  color: light-dark(#1d4f8a, #9cc6f5);
+  background: light-dark(#e5eefa, #15253a);
+}
+.badge-neutral {
+  color: light-dark(#4a524d, #c3c9c5);
+  background: light-dark(#eef0ec, #262a28);
+}
