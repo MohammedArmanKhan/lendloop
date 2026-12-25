@@ -250,3 +250,51 @@ summary {
   color: light-dark(#4a524d, #c3c9c5);
   background: light-dark(#eef0ec, #262a28);
 }
+
+/* ---------- Narrow screens (designed for 375px) ---------- */
+body {
+  overflow-wrap: anywhere;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+}
+input[type="checkbox"] {
+  width: 1.25rem;
+  min-height: 1.25rem;
+  height: 1.25rem;
+}
+summary {
+  padding: var(--space-2) 0;
+}
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+@media (max-width: 30rem) {
+  main {
+    padding: var(--space-4) var(--space-3) var(--space-6);
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  ul.cards > li {
+    padding: var(--space-3);
+  }
+  .btn {
+    min-height: 2.75rem;
+  }
+  .date-row {
+    grid-template-columns: 1fr;
+  }
+  .actions > .btn,
+  form.stack > .btn {
+    flex: 1 1 100%;
+  }
+}

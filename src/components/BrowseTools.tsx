@@ -104,7 +104,7 @@ function RequestForm({ toolId }: { toolId: Id<"tools"> }) {
   return (
     <details>
       <summary>Ask to borrow</summary>
-      <form className="row" onSubmit={submit}>
+      <form className="date-row" onSubmit={submit}>
         <label>
           From
           <input
