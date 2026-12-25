@@ -242,16 +242,21 @@ The n8n workflows themselves have no automated tests. They were checked by hand
 against a local n8n 3.7.6: a delivery, a repeated delivery, stale and wrong
 signatures, a reminder run twice, and a forced failure.
 
-## Known limitations
+## Limitations
 
-- Notifications and reminders are mocks.
-- A notification can stay "being sent" if the delivery action itself is
-  interrupted, because nothing sweeps for stuck rows.
-- Reminders are at-least-once: if the write-back fails after sending, the next
-  run sends again.
-- "Today" for overdue loans is the UTC date, not the borrower's.
-- Lists stop at 200 rows, with no pagination.
-- There is no way to cancel your own request.
+- **Notifications are mocks.** They are written to the n8n log; no email or
+  message is sent.
+- **A notification can stay at "being sent".** If the delivery action is
+  interrupted, nothing sweeps for the stuck row or retries it.
+- **A reminder can be sent twice.** If the write-back fails after sending, the
+  next run sends it again.
+- **"Overdue" uses the UTC date,** not the borrower's local date.
+- **Lists stop at 200 rows.** There is no pagination.
+- **You cannot cancel your own request.** Only the owner can approve or decline it.
+- **Not tested with a second real account.** Two-person flows were checked with
+  automated tests and, in the browser, a test member created in the database.
+- **The n8n workflows have no automated tests.** They were checked by hand; see
+  [Tests](#tests).
 
 ## What I would change for production
 
