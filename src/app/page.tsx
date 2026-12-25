@@ -4,7 +4,7 @@ import { PublicTools } from "@/components/PublicTools";
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="content">
       <h1>LendLoop</h1>
       <p className="tagline">Borrow what you need. Lend what you don&apos;t.</p>
       <Show when="signed-out">

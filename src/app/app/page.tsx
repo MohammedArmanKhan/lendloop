@@ -8,7 +8,7 @@ import { Loading } from "@/components/states";
 
 export default function BoardPage() {
   return (
-    <main>
+    <main id="content">
       <header>
         <Link href="/" className="brand">
           LendLoop
